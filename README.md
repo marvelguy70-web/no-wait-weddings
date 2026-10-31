@@ -10,6 +10,10 @@ Public site tabs: **Book / schedule**, **Pay for your day**, **Late last-minute 
 Accepted payments: Cash App, PayPal and Venmo only. Stripe is supported as an optional payment link (paste a link from
 the Stripe dashboard in the admin panel — no integration, no card charges, no paid account required).
 
+Art direction: every plate on the site is a hand-built vector illustration in `public/assets` (`hero-couple.svg`,
+`tier-base.svg`, `tier-top.svg`, `ai-sitcom.svg`, `delivery-drive-dvd.svg`, `logo.svg`, `film-grain.svg` grain tile) —
+no stock photography, so the whole site ships as text and SVG.
+
 ## Persistence and accounts (Supabase)
 
 All booking, payment-pledge, late-hire, price-accommodation and inquiry records are stored in the Supabase project, so
