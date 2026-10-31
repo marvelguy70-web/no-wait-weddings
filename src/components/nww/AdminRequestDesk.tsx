@@ -20,14 +20,14 @@ const AdminRequestDesk = () => {
           Request desk — {requests.length} logged
         </div>
         <button
-          className="rounded-sm border-1 border-input px-3 py-2 text-sm text-muted-foreground"
+          className="rounded-sm border border-input px-3 py-2 text-sm text-muted-foreground"
           type="button"
           onClick={(event) => loadRequests().then(setRequests)}
         >
           Reload desk
         </button>
       </div>
-      <div className="w-full overflow-hidden rounded-md border-1 border-border bg-card">
+      <div className="w-full overflow-hidden rounded-md border border-border bg-card">
         <div className="w-full overflow-x-auto">
           <table className="w-full border-collapse">
             <thead>
@@ -46,7 +46,7 @@ const AdminRequestDesk = () => {
             </thead>
             <tbody>
               {requests.map((row) => (
-                <tr key={row.id} className="text-sm text-muted-foreground border-t-1 border-border">
+                <tr key={row.id} className="text-sm text-muted-foreground border-t border-border">
                   <td className="py-2 px-3">{new Date(row.created_at).toLocaleString()}</td>
                   <td className="py-2 px-3">{REQUEST_LABELS[row.kind] ?? row.kind}</td>
                   <td className="py-2 px-3">{row.couple_name}</td>
@@ -63,7 +63,7 @@ const AdminRequestDesk = () => {
           </table>
         </div>
       </div>
-      <div className="rounded-md border-1 border-border bg-popover p-5">
+      <div className="rounded-md border border-border bg-popover p-5">
         <div className="flex flex-col gap-2 pb-2">
           <div className="text-xs uppercase tracking-widest text-primary">
             Move a request
@@ -90,10 +90,10 @@ const AdminRequestDesk = () => {
               });
           }}
         >
-          <select className="rounded-sm border-1 border-input bg-card p-2 text-sm w-1/3" name="request_id">
+          <select className="rounded-sm border border-input bg-card p-2 text-sm w-1/3" name="request_id">
             {requests.map((row) => <option key={row.id} value={row.id}>{optionLabel(row)} — {row.status}</option>)}
           </select>
-          <select className="rounded-sm border-1 border-input bg-card p-2 text-sm" name="status" value="reviewing">
+          <select className="rounded-sm border border-input bg-card p-2 text-sm" name="status" value="reviewing">
             {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
           </select>
           <button className="rounded-sm bg-primary px-4 py-2 text-sm text-primary-foreground font-medium" type="submit">

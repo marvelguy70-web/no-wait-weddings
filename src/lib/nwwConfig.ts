@@ -155,7 +155,7 @@ export const loadTiers = async (): Promise<Tier[]> => {
     price: Number(r.price ?? 0),
     isAddon: Boolean(r.is_addon),
     tagline: (r.tagline ?? '') as string,
-    includes: String(r.includes ?? '').split('\n').filter((s) => s.trim().length),
+    includes: String(r.includes ?? '').split(/(?:\\n|\r?\n)/).map((s) => s.trim()).filter((s) => s.length),
     leadTime: (r.lead_time ?? '') as string,
     sort: Number(r.sort_order ?? 0),
   }));

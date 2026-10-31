@@ -12,7 +12,7 @@ const DeliverySection = () => {
         <img
           alt="Custom wedding flash drive beside the printed DVD"
           className="block"
-          src="/assets/delivery-drive-dvd.jpg"
+          src="/assets/delivery-drive-dvd.svg"
           style={{ width: '100%' }}
         />
       </div>

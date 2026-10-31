@@ -43,7 +43,7 @@ export const Admin = () => {
           supabase.auth.signOut().then(() => setGate('anon'));
         }}
       >
-        <button className="rounded-sm border-1 border-input px-3 py-2 text-sm text-muted-foreground" type="submit">
+        <button className="rounded-sm border border-input px-3 py-2 text-sm text-muted-foreground" type="submit">
           Sign out of the studio panel
         </button>
       </form>
@@ -90,7 +90,7 @@ export const Admin = () => {
   if (gate === 'pending') {
     return (
       <div className="flex flex-col gap-6 p-10 max-w-2xl mx-auto">
-        <div className="rounded-md border-1 border-destructive bg-destructive/10 p-6">
+        <div className="rounded-md border border-destructive bg-destructive/10 p-6">
           <div className="text-xs uppercase tracking-widest text-destructive">
             Access on hold
           </div>
@@ -105,10 +105,10 @@ export const Admin = () => {
   }
 
   return (
-    <div className="grid w-100 min-h-screen items-center gap-0 p-8">
-      <div className="flex items-baseline justify-between gap-4 pb-4 border-b-1 border-border">
+    <div className="grid w-full min-h-screen items-center gap-0 p-8">
+      <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-border">
         <div className="flex items-center gap-3">
-          <img alt="No Wait Weddings logo mark" className="h-6 w-6" src="/assets/logo.png" />
+          <img alt="No Wait Weddings logo mark" className="h-6 w-6" src="/assets/logo.svg" />
           <div className="font-display text-xl text-foreground">
             Studio control panel
           </div>
@@ -120,7 +120,7 @@ export const Admin = () => {
       <AdminSettingsForm />
       <AdminTiersForm />
       <AdminRequestDesk />
-      <div className="flex items-center justify-between gap-4 pt-6 border-t-1 border-border">
+      <div className="flex items-center justify-between gap-4 pt-6 border-t border-border">
         <div className="text-sm text-muted-foreground">
           Payments accepted on the public site: Cash App, PayPal and Venmo by default — Stripe only as an optional link.
         </div>

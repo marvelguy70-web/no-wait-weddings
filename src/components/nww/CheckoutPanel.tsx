@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { getCachedSettings, getCachedTiers, submitRequest, formatUsd, PROVIDER_META } from '@/lib/nwwConfig';
 
+const FIELD_INPUT = 'rounded-sm border border-input bg-popover px-3 py-2 text-sm';
+const FIELD_SELECT = 'rounded-sm border border-input bg-popover p-2 text-sm';
+
 const CheckoutPanel = () => {
   const [settings, setSettings] = useState<any>(null);
   const [packages, setPackages] = useState<{ key: string; label: string; price: number }[]>([]);
@@ -42,7 +45,7 @@ const CheckoutPanel = () => {
   };
 
   return (
-    <div className="rounded-md border-1 border-border bg-card p-6">
+    <div className="rounded-md border border-border bg-card p-6">
       <div className="flex flex-col gap-2 pb-4">
         <div className="text-xs uppercase tracking-widest text-primary">
           Payment desk
@@ -57,7 +60,7 @@ const CheckoutPanel = () => {
       <div className="grid gap-4">
         {enabled.map((p) => providerRowFor(p))}
       </div>
-      <div className="text-sm text-muted-foreground border-t-1 border-border pt-5 pb-4">
+      <div className="text-sm text-muted-foreground border-t border-border pt-5 pb-4">
         {settings.paymentWindowNote}
       </div>
       <form
@@ -103,25 +106,25 @@ const CheckoutPanel = () => {
         <div className="grid gap-4 md:grid-cols-2">
           <div className="flex flex-col gap-2">
             <div className="text-xs uppercase tracking-widest text-muted-foreground">Couple (required)</div>
-            <input className="rounded-sm border-1 border-input bg-popover px-3 py-2 text-sm" name="couple_name" />
+            <input className={FIELD_INPUT} name="couple_name" />
           </div>
           <div className="flex flex-col gap-2">
             <div className="text-xs uppercase tracking-widest text-muted-foreground">Email we should reply to (required)</div>
-            <input className="rounded-sm border-1 border-input bg-popover px-3 py-2 text-sm" name="contact_email" />
+            <input className={FIELD_INPUT} name="contact_email" />
           </div>
           <div className="flex flex-col gap-2">
             <div className="text-xs uppercase tracking-widest text-muted-foreground">Package</div>
-            <select className="rounded-sm border-1 border-input bg-popover p-2 text-sm" name="tier_key">
+            <select className={FIELD_SELECT} name="tier_key">
               {packages.map((p) => <option key={p.key} value={p.key}>{p.label} — {formatUsd(p.price)}</option>)}
             </select>
           </div>
           <div className="flex flex-col gap-2">
             <div className="text-xs uppercase tracking-widest text-muted-foreground">Amount you are sending (required)</div>
-            <input className="rounded-sm border-1 border-input bg-popover px-3 py-2 text-sm" name="requested_amount" />
+            <input className={FIELD_INPUT} name="requested_amount" />
           </div>
           <div className="flex flex-col gap-2">
             <div className="text-xs uppercase tracking-widest text-muted-foreground">Pay through (required)</div>
-            <select className="rounded-sm border-1 border-input bg-popover p-2 text-sm" name="payment_method">
+            <select className={FIELD_SELECT} name="payment_method">
               {enabled.map((p) => <option key={p} value={p}>{PROVIDER_META[p].label}</option>)}
             </select>
           </div>

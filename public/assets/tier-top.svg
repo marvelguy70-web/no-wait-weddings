@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1150" width="900" height="1150" role="img">
+  <title>Top tier: a live-streamed, multi-camera wedding broadcast</title>
+  <desc>Vertical poster: three cinema cameras cover an evening reception while a broadcast monitor streams it live to phones and screens.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#160420"/>
+      <stop offset="0.5" stop-color="#3b1c40"/>
+      <stop offset="1" stop-color="#160420"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9a25f"/>
+      <stop offset="0.6" stop-color="#8e5f57"/>
+      <stop offset="1" stop-color="#2b1430"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="11"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.14"/></feComponentTransfer></filter>
+  </defs>
+
+  <rect width="900" height="1150" fill="url(#night)"/>
+
+  <!-- string lights grid -->
+  <path d="M0 150 C 240 210 660 200 900 150" fill="none" stroke="#c19f57" stroke-width="2" opacity="0.5"/>
+  <path d="M0 250 C 300 318 600 300 900 244" fill="none" stroke="#c19f57" stroke-width="2" opacity="0.4"/>
+  <g fill="#f3dfab">
+    <circle cx="120" cy="196" r="6"/><circle cx="250" cy="212" r="5"/><circle cx="400" cy="216" r="6"/>
+    <circle cx="540" cy="212" r="5"/><circle cx="690" cy="200" r="6"/><circle cx="820" cy="176" r="5"/>
+    <circle cx="180" cy="296" r="5"/><circle cx="360" cy="312" r="6"/><circle cx="520" cy="308" r="5"/><circle cx="700" cy="288" r="5"/>
+  </g>
+  <g fill="#f3dfab" opacity="0.4" filter="url(#soft)">
+    <circle cx="400" cy="216" r="16"/><circle cx="690" cy="200" r="15"/><circle cx="360" cy="312" r="14"/>
+  </g>
+
+  <!-- ceremony arch at the back -->
+  <path d="M300 620 v-190 q150 -110 300 0 v190" fill="none" stroke="#c19f57" stroke-width="10" opacity="0.65"/>
+  <g fill="#cd798a" opacity="0.85">
+    <circle cx="312" cy="440" r="16"/><circle cx="420" cy="392" r="14"/><circle cx="580" cy="392" r="14"/><circle cx="592" cy="440" r="16"/>
+  </g>
+  <rect y="640" width="900" height="510" fill="#1c0722" opacity="0.9"/>
+  <path d="M0 660 L900 640 L900 1150 L0 1150 Z" fill="#1c0722"/>
+
+  <!-- couple beneath the arch -->
+  <g fill="#0f0214">
+    <path d="M408 660 C 400 594 406 546 420 512 L460 508 C 470 552 474 598 478 660 Z"/>
+    <circle cx="436" cy="492" r="24"/>
+    <path d="M478 662 C 474 596 482 548 498 516 L534 516 C 552 562 556 608 560 664 Z"/>
+    <circle cx="514" cy="498" r="22"/>
+    <path d="M534 664 C 570 634 592 664 610 712 C 574 718 550 702 530 668 Z" opacity="0.6"/>
+  </g>
+  <g stroke="#f2ddab" stroke-width="2.5" fill="none" opacity="0.8">
+    <path d="M414 512 C 406 560 410 612 414 658"/>
+    <path d="M542 518 C 552 566 556 614 560 662"/>
+  </g>
+
+  <!-- big broadcast screen, "ON AIR" -->
+  <g>
+    <rect x="96" y="700" width="330" height="196" rx="14" fill="#0d0212" stroke="#c19f57" stroke-width="3"/>
+    <rect x="112" y="716" width="298" height="164" rx="8" fill="url(#screen)"/>
+    <path d="M180 880 L240 780 L300 880 Z" fill="#1b0823" opacity="0.7"/>
+    <path d="M244 880 L292 792 L340 880 Z" fill="#120318" opacity="0.8"/>
+    <circle cx="380" cy="742" r="9" fill="#ff6b5a"/>
+    <text x="330" y="748" font-family="Inter, Helvetica, sans-serif" font-size="20" letter-spacing="4" fill="#f2efe9">ON AIR</text>
+    <path d="M262 896 v46 M428 896 v46 M262 942 L428 942" stroke="#c19f57" stroke-width="6" fill="none"/>
+  </g>
+
+  <!-- three cinema cameras on tripods -->
+  <g fill="#120319">
+    <g>
+      <rect x="588" y="736" width="150" height="58" rx="10"/>
+      <rect x="606" y="712" width="66" height="24" rx="6"/>
+      <circle cx="760" cy="766" r="24"/>
+      <path d="M663 794 L700 900 M663 794 L626 900 M663 794 L663 900" stroke="#120319" stroke-width="12"/>
+    </g>
+    <g>
+      <rect x="756" y="836" width="132" height="52" rx="10"/>
+      <rect x="772" y="814" width="58" height="22" rx="6"/>
+      <circle cx="872" cy="862" r="21"/>
+      <path d="M822 888 L856 992 M822 888 L788 992 M822 888 L822 992" stroke="#120319" stroke-width="11"/>
+    </g>
+    <g>
+      <rect x="500" y="930" width="140" height="54" rx="10"/>
+      <rect x="516" y="908" width="60" height="22" rx="6"/>
+      <circle cx="656" cy="957" r="22"/>
+      <path d="M570 984 L606 1100 M570 984 L534 1100 M570 984 L570 1100" stroke="#120319" stroke-width="12"/>
+    </g>
+  </g>
+  <g fill="#c19f57">
+    <rect x="588" y="728" width="150" height="5" rx="2"/>
+    <rect x="756" y="828" width="132" height="5" rx="2"/>
+    <rect x="500" y="922" width="140" height="5" rx="2"/>
+    <circle cx="760" cy="766" r="7"/><circle cx="872" cy="862" r="7"/><circle cx="656" cy="957" r="7"/>
+  </g>
+
+  <!-- audience phones recording the live feed -->
+  <g fill="#f2efe9" opacity="0.85">
+    <rect x="140" y="1004" width="30" height="46" rx="6"/>
+    <rect x="212" y="986" width="30" height="46" rx="6"/>
+    <rect x="332" y="1014" width="30" height="46" rx="6"/>
+    <rect x="104" y="1046" width="34" height="50" rx="7"/>
+    <rect x="272" y="1034" width="34" height="50" rx="7"/>
+    <rect x="392" y="1050" width="34" height="50" rx="7"/>
+  </g>
+  <g fill="#c19f57" opacity="0.5">
+    <rect x="140" y="1004" width="30" height="46" rx="6"/>
+    <rect x="332" y="1014" width="30" height="46" rx="6"/>
+  </g>
+
+  <!-- antenna / broadcast signal -->
+  <g stroke="#c19f57" stroke-width="3" fill="none" opacity="0.75">
+    <path d="M450 300 v90"/>
+    <path d="M410 330 a 44 44 0 0 1 80 0"/>
+    <path d="M384 356 a 80 80 0 0 1 132 0"/>
+    <circle cx="450" cy="292" r="8" fill="#ff6b5a"/>
+  </g>
+
+  <rect width="900" height="1150" filter="url(#grain)" opacity="0.5"/>
+  <rect x="14" y="14" width="872" height="1122" fill="none" stroke="#c19f57" stroke-width="2" opacity="0.35"/>
+</svg>

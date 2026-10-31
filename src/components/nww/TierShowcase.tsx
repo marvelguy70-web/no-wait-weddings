@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { formatUsd, getCachedTiers } from '@/lib/nwwConfig';
 
 const TIER_IMAGES: Record<string, string> = {
-  base: '/assets/tier-base.jpg',
-  planner: '/assets/ai-sitcom.jpg',
-  top: '/assets/tier-top.jpg',
+  base: '/assets/tier-base.svg',
+  planner: '/assets/ai-sitcom.svg',
+  top: '/assets/tier-top.svg',
 };
 
 const TierShowcase = () => {
@@ -33,11 +33,11 @@ const TierShowcase = () => {
   return (
     <div className="flex flex-wrap items-stretch justify-center gap-4 px-6 pb-10 pb-16">
       {tiers.map((t, i) => {
-        const image = TIER_IMAGES[t.tierKey] ?? '/assets/hero-couple.jpg';
+        const image = TIER_IMAGES[t.tierKey] ?? '/assets/hero-couple.svg';
         return (
           <div
             key={t.tierKey}
-            className="enter-late relative overflow-hidden rounded-md border-1 border-border bg-card shadow-lg"
+            className="enter-late relative overflow-hidden rounded-md border border-border bg-card shadow-lg"
             style={{ animationDelay: `${0.1 + i * 0.16}s` }}
           >
             <div className="relative h-56 overflow-hidden">
@@ -74,7 +74,7 @@ const TierShowcase = () => {
                   </div>
                 ))}
               </div>
-              <div className="text-sm text-muted-foreground border-t-1 border-border pt-4">
+              <div className="text-sm text-muted-foreground border-t border-border pt-4">
                 {t.leadTime}
               </div>
             </div>

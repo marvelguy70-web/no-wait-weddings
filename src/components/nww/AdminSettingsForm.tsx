@@ -15,6 +15,11 @@ const FIELD_ROWS = [
 
 const LINK_KEYS = ['cashapp_url', 'paypal_url', 'venmo_url', 'stripe_url'];
 
+const FIELD_INPUT = 'rounded-sm border border-input bg-popover px-3 py-2 text-sm';
+const FIELD_TEXTAREA = 'rounded-sm border border-input bg-popover p-2 text-sm';
+const FIELD_SELECT = 'rounded-sm border border-input bg-popover p-2 text-sm';
+const GHOST_BUTTON = 'rounded-sm border border-input px-3 py-2 text-sm text-muted-foreground';
+
 const AdminSettingsForm = () => {
   const [settings, setSettings] = useState<any>({ links: {} });
   useEffect(() => {
@@ -34,7 +39,7 @@ const AdminSettingsForm = () => {
   };
 
   return (
-    <div className="rounded-md border-1 border-border bg-card p-6">
+    <div className="rounded-md border border-border bg-card p-6">
       <div className="flex flex-col gap-2 pb-3">
         <div className="text-xs uppercase tracking-widest text-primary">
           Payment and contact control
@@ -77,13 +82,13 @@ const AdminSettingsForm = () => {
               <span className="text-xs text-muted-foreground"> (blank = leave unchanged)</span>
             </div>
             {row.type === 'textarea'
-              ? <textarea className="rounded-sm border-1 border-input bg-popover p-2 text-sm" name={row.key} />
-              : <input className="rounded-sm border-1 border-input bg-popover px-3 py-2 text-sm" name={row.key} value={currentFor(row.key)} />}
+              ? <textarea className={FIELD_TEXTAREA} name={row.key} />
+              : <input className={FIELD_INPUT} name={row.key} value={currentFor(row.key)} />}
           </div>
         ))}
         <div className="flex flex-col gap-2 pt-2">
           <div className="text-xs uppercase tracking-widest text-muted-foreground">Default provider shown first</div>
-          <select className="rounded-sm border-1 border-input bg-popover p-2 text-sm" name="primary_provider" value={currentFor('primary_provider')}>
+          <select className={FIELD_SELECT} name="primary_provider" value={currentFor('primary_provider')}>
             {PROVIDER_ORDER.map((p) => <option key={p} value={p}>{PROVIDER_META[p].label}</option>)}
           </select>
         </div>
@@ -91,7 +96,7 @@ const AdminSettingsForm = () => {
           Save settings
         </button>
         <button
-          className="rounded-sm border-1 border-input px-3 py-2 text-sm text-muted-foreground"
+          className={GHOST_BUTTON}
           type="button"
           onClick={(event) => refreshSettings().then(setSettings)}
         >

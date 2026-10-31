@@ -45,7 +45,7 @@ const AiFeatureSection = () => {
         <img
           alt="Wedding footage reimagined as a retro sitcom episode"
           className="block"
-          src="/assets/ai-sitcom.jpg"
+          src="/assets/ai-sitcom.svg"
           style={{ width: '100%' }}
         />
         <div className="absolute inset-0 border-8 border-card/40 pointer-events-none" />
@@ -73,7 +73,7 @@ const AiFeatureSection = () => {
             </div>
           ))}
         </div>
-        <div className="text-sm text-muted-foreground border-t-1 border-border pt-5">
+        <div className="text-sm text-muted-foreground border-t border-border pt-5">
           Same-day turnaround is the promise: nothing here waits for next week, next month, or a mail-order package.
         </div>
       </div>

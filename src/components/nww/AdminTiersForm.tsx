@@ -9,6 +9,9 @@ const EDITABLE_ROWS = [
   { key: 'lead_time', label: 'Booking / payment lead time', type: 'textarea' },
 ];
 
+const FIELD_INPUT = 'rounded-sm border border-input bg-popover px-3 py-2 text-sm';
+const FIELD_TEXTAREA = 'rounded-sm border border-input bg-popover p-2 text-sm';
+
 const AdminTiersForm = () => {
   const [tiers, setTiers] = useState<any[]>([]);
   useEffect(() => {
@@ -28,7 +31,7 @@ const AdminTiersForm = () => {
       {tiers.map((tier) => (
         <div
           key={tier.tierKey}
-          className="rounded-md border-1 border-border bg-card p-5"
+          className="rounded-md border border-border bg-card p-5"
         >
           <div className="flex items-baseline gap-3 pb-2">
             <div className="font-display text-xl text-foreground">
@@ -69,8 +72,8 @@ const AdminTiersForm = () => {
                   {row.label} <span className="text-muted-foreground">(blank = unchanged)</span>
                 </div>
                 {row.type === 'textarea'
-                  ? <textarea className="rounded-sm border-1 border-input bg-popover p-2 text-sm" name={`${tier.tierKey}_${row.key}`} />
-                  : <input className="rounded-sm border-1 border-input bg-popover px-3 py-2 text-sm" name={`${tier.tierKey}_${row.key}`} value={row.key === 'price' ? tier.price : (row.key === 'label' ? tier.label : (row.key === 'tagline' ? tier.tagline : tier.leadTime))} />}
+                  ? <textarea className={FIELD_TEXTAREA} name={`${tier.tierKey}_${row.key}`} />
+                  : <input className={FIELD_INPUT} name={`${tier.tierKey}_${row.key}`} value={row.key === 'price' ? tier.price : (row.key === 'label' ? tier.label : (row.key === 'tagline' ? tier.tagline : tier.leadTime))} />}
               </div>
             ))}
             <div className="flex flex-col gap-2">
@@ -78,7 +81,7 @@ const AdminTiersForm = () => {
                 What is included — one item per line (blank = unchanged)
               </div>
               <textarea
-                className="rounded-sm border-1 border-input bg-popover p-2 text-sm"
+                className={FIELD_TEXTAREA}
                 name={`${tier.tierKey}_includes`}
               />
             </div>

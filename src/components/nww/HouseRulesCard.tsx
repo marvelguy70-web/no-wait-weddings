@@ -29,7 +29,7 @@ const HouseRulesCard = () => {
       {rules.map((rule, i) => (
         <div
           key={rule.title}
-          className="enter-late rounded-md border-1 border-border bg-card p-5"
+          className="enter-late rounded-md border border-border bg-card p-5"
           style={{ animationDelay: `${0.1 + i * 0.12}s` }}
         >
           <div className="font-display text-lg text-primary">

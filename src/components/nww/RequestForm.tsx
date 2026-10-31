@@ -23,6 +23,10 @@ const FIELD_BLURB: Record<string, string> = {
   details: 'Anything we need to know',
 };
 
+const FIELD_INPUT = 'rounded-sm border border-input bg-popover px-3 py-2 text-sm';
+const FIELD_TEXTAREA = 'rounded-sm border border-input bg-popover p-3 text-sm';
+const FIELD_SELECT = 'rounded-sm border border-input bg-popover p-2 text-sm';
+
 const RequestForm = (props: any) => {
   const { kind, heading, intro, fields, footnote, mailto } = props;
   const specs = (fields ?? []) as FieldSpec[];
@@ -48,21 +52,21 @@ const RequestForm = (props: any) => {
     const blurb = FIELD_BLURB[spec.key];
     let controlEl;
     if (spec.type === 'textarea') {
-      controlEl = <textarea className="rounded-sm border-1 border-input bg-popover p-3 text-sm" name={spec.key} />;
+      controlEl = <textarea className={FIELD_TEXTAREA} name={spec.key} />;
     } else if (spec.type === 'number') {
-      controlEl = <input className="rounded-sm border-1 border-input bg-popover px-3 py-2 text-sm" name={spec.key} />;
+      controlEl = <input className={FIELD_INPUT} name={spec.key} />;
     } else if (spec.type === 'date') {
-      controlEl = <input className="rounded-sm border-1 border-input bg-popover px-3 py-2 text-sm" type="date" name={spec.key} />;
+      controlEl = <input className={FIELD_INPUT} type="date" name={spec.key} />;
     } else if (spec.type === 'provider') {
-      controlEl = <select className="rounded-sm border-1 border-input bg-popover p-2 text-sm" name={spec.key}>
+      controlEl = <select className={FIELD_SELECT} name={spec.key}>
         {providerOptions.map((p) => <option key={p} value={p}>{PROVIDER_META[p].label}</option>)}
       </select>;
     } else if (spec.type === 'package') {
-      controlEl = <select className="rounded-sm border-1 border-input bg-popover p-2 text-sm" name={spec.key}>
+      controlEl = <select className={FIELD_SELECT} name={spec.key}>
         {packageOptions.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
       </select>;
     } else {
-      controlEl = <input className="rounded-sm border-1 border-input bg-popover px-3 py-2 text-sm" name={spec.key} />;
+      controlEl = <input className={FIELD_INPUT} name={spec.key} />;
     }
     return { labelEl, controlEl, blurb };
   };
@@ -105,7 +109,7 @@ const RequestForm = (props: any) => {
   const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent('No Wait Weddings inquiry')}&body=${encodeURIComponent('Add your wedding details here.')}`;
 
   return (
-    <div className="relative overflow-hidden rounded-md border-1 border-border bg-card p-6">
+    <div className="relative overflow-hidden rounded-md border border-border bg-card p-6">
       <form
         className="flex flex-col gap-5"
         onSubmit={(event) => {
@@ -138,12 +142,12 @@ const RequestForm = (props: any) => {
           >
             Send request
           </button>
-          <button className="rounded-sm border-1 border-input px-3 py-2 text-sm text-muted-foreground" type="reset">
+          <button className="rounded-sm border border-input px-3 py-2 text-sm text-muted-foreground" type="reset">
             Clear
           </button>
         </div>
       </form>
-      <div className="text-xs text-muted-foreground border-t-1 border-border pt-4">
+      <div className="text-xs text-muted-foreground border-t border-border pt-4">
         {mailto ? (
           <>
             Prefer to write it yourself?{' '}
