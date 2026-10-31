@@ -94,7 +94,7 @@ const normalizeProvider = (raw: string | null | undefined): ProviderKey => {
 };
 
 export const loadSettings = async (): Promise<Settings> => {
-  const { data: rows } = await supabase.from('nww_settings').select('*').limit(1).toList();
+  const { data: rows } = await supabase.from('nww_settings').select('*').limit(1);
   if (!rows?.[0]) return FALLBACK_SETTINGS;
   const r = rows[0];
   const enabled = String(r.enabled_providers ?? '')
@@ -142,12 +142,11 @@ export const refreshSettings = () => {
 export const saveSettings = async (patch: Record<string, string>) => {
   await supabase.from('nww_settings')
     .update({ ...patch, updated_at: new Date().toISOString() })
-    .eq('id', SETTINGS_ID)
-    .exec();
+    .eq('id', SETTINGS_ID);
 };
 
 export const loadTiers = async (): Promise<Tier[]> => {
-  const { data: rows } = await supabase.from('nww_tiers').select('*').orderBy('sort_order', { ascending: true }).toList();
+  const { data: rows } = await supabase.from('nww_tiers').select('*').order('sort_order', { ascending: true });
   if (!rows) return [];
   return rows.map((r) => ({
     tierKey: r.tier_key,
@@ -162,25 +161,24 @@ export const loadTiers = async (): Promise<Tier[]> => {
 };
 
 export const saveTier = async (tierKey: string, patch: Record<string, unknown>) => {
-  await supabase.from('nww_tiers').update(patch).eq('tier_key', tierKey).exec();
+  await supabase.from('nww_tiers').update(patch).eq('tier_key', tierKey);
 };
 
 export const loadRequests = async (): Promise<RequestRow[]> => {
   const { data } = await supabase.from('nww_requests')
     .select('*')
-    .orderBy('created_at', { ascending: false })
-    .limit(120)
-    .toList();
+    .order('created_at', { ascending: false })
+    .limit(120);
   return (data ?? []) as RequestRow[];
 };
 
 export const setRequestStatus = async (id: string, status: string) => {
-  await supabase.from('nww_requests').update({ status }).eq('id', id).exec();
+  await supabase.from('nww_requests').update({ status }).eq('id', id);
 };
 
 export const submitRequest = async (kind: string, fields: Record<string, unknown>) => {
   const payload = { kind, created_at: new Date().toISOString(), ...fields };
-  const { error } = await supabase.from('nww_requests').insert(payload).exec();
+  const { error } = await supabase.from('nww_requests').insert(payload);
   return error ? String(error.message ?? 'could not save') : null;
 };
 
