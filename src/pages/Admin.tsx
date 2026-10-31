@@ -12,24 +12,28 @@ export const Admin = () => {
   const [gate, setGate] = useState('checking');
 
   useEffect(() => {
+    const check = () => {
+      Promise.all([refreshSettings(), supabase.auth.getUser()]).then(([settings, userResult]) => {
+        const email = String(userResult?.data?.user?.email ?? '');
+        if (!email) {
+          setGate('anon');
+          return;
+        }
+        if (!String(settings.adminEmail)) {
+          saveSettings({ admin_email: email }).then(() => setGate('owner'));
+          return;
+        }
+        setGate(email.toLowerCase() === String(settings.adminEmail).toLowerCase() ? 'owner' : 'pending');
+      });
+    };
+
     const unsubscribe = onAuthEvent((eventName) => {
       if (eventName === 'PASSWORD_RECOVERY') setGate('recovery');
       if (eventName === 'SIGNED_OUT') setGate('anon');
-      if (eventName === 'SIGNED_IN') setGate('checking');
+      if (eventName === 'SIGNED_IN') check();
     });
 
-    Promise.all([refreshSettings(), supabase.auth.getUser()]).then(([settings, userResult]) => {
-      const email = String(userResult?.user?.email ?? '');
-      if (!email) {
-        setGate('anon');
-        return;
-      }
-      if (!String(settings.adminEmail)) {
-        saveSettings({ admin_email: email }).then(() => setGate('owner'));
-        return;
-      }
-      setGate(email.toLowerCase() === String(settings.adminEmail).toLowerCase() ? 'owner' : 'pending');
-    });
+    check();
 
     return unsubscribe;
   }, []);

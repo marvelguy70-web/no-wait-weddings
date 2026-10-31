@@ -61,4 +61,7 @@ after which only that email may manage the panel). From there you can change:
 - every package price, pitch line, inclusion list and lead-time note
 - the request desk: review every logged request and move it through `new → reviewing → quoted → confirmed / declined`
 
-Password recovery routes to `/reset-password` and reopens the panel on the same account.
+Password recovery: the panel's "Send me a reset link" field emails a recovery link whose `RedirectTo` is
+`/reset-password` on your origin, so opening it reopens the password-update screen in the same browser, and the panel
+reopens on the same account once the new password is saved. The sign-up confirmation link uses the same pattern with
+`/auth/callback`. Add both paths to Supabase's Redirect URL allowlist for your origin.
