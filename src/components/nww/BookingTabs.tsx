@@ -1,6 +1,6 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { RequestForm } from '@/components/nww/RequestForm';
-import { CheckoutPanel } from '@/components/nww/CheckoutPanel';
+import RequestForm from '@/components/nww/RequestForm';
+import CheckoutPanel from '@/components/nww/CheckoutPanel';
 
 const TAB_SPECS = [
   {

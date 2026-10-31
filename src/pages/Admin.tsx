@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Login } from '@/pages/Login';
 import { ResetPassword } from '@/pages/ResetPassword';
-import { AdminSettingsForm } from '@/components/nww/AdminSettingsForm';
-import { AdminTiersForm } from '@/components/nww/AdminTiersForm';
-import { AdminRequestDesk } from '@/components/nww/AdminRequestDesk';
+import AdminSettingsForm from '@/components/nww/AdminSettingsForm';
+import AdminTiersForm from '@/components/nww/AdminTiersForm';
+import AdminRequestDesk from '@/components/nww/AdminRequestDesk';
 import { supabase } from '@/integrations/supabase/client';
 import { onAuthEvent } from '@/lib/authEvents';
 import { refreshSettings, saveSettings } from '@/lib/nwwConfig';

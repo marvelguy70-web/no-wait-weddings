@@ -1,12 +1,12 @@
-import { Hero } from '@/components/nww/Hero';
-import { TierShowcase } from '@/components/nww/TierShowcase';
-import { AiFeatureSection } from '@/components/nww/AiFeatureSection';
-import { TurnaroundTimeline } from '@/components/nww/TurnaroundTimeline';
-import { HouseRulesCard } from '@/components/nww/HouseRulesCard';
-import { FaqAccordion } from '@/components/nww/FaqAccordion';
-import { BookingTabs } from '@/components/nww/BookingTabs';
-import { DeliverySection } from '@/components/nww/DeliverySection';
-import { ContactStrip } from '@/components/nww/ContactStrip';
+import Hero from '@/components/nww/Hero';
+import TierShowcase from '@/components/nww/TierShowcase';
+import AiFeatureSection from '@/components/nww/AiFeatureSection';
+import TurnaroundTimeline from '@/components/nww/TurnaroundTimeline';
+import HouseRulesCard from '@/components/nww/HouseRulesCard';
+import FaqAccordion from '@/components/nww/FaqAccordion';
+import BookingTabs from '@/components/nww/BookingTabs';
+import DeliverySection from '@/components/nww/DeliverySection';
+import ContactStrip from '@/components/nww/ContactStrip';
 import { MadeWithDyad } from '@/components/made-with-dyad';
 
 export const Index = () => {
