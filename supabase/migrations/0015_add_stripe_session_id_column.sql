@@ -1,0 +1,1 @@
+ALTER TABLE public.nww_requests ADD COLUMN stripe_session_id text DEFAULT '' NOT NULL

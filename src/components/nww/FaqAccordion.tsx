@@ -56,7 +56,7 @@ const FaqAccordion = () => {
     {
       key: 'payment',
       q: 'How does payment work on the day?',
-      a: `${paymentNote} Cash App, PayPal and Venmo links are the accepted routes — no card charge, no deposit to unlock, no invoice three months later. Log a pledge on the payment desk and we confirm receipt the same day.`,
+      a: `${paymentNote} Stripe is the accepted route, and only through Stripe Connect: log the amount on the payment desk, the studio confirms or denies it, and only then can a Stripe card page open. Nothing is charged on your own until that confirmation.`,
     },
     ...STATIC_ENTRIES.slice(1),
   ];

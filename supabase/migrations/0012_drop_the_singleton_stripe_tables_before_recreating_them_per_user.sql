@@ -1,0 +1,1 @@
+DROP TABLE public.nww_stripe_public; DROP TABLE public.nww_stripe_secret

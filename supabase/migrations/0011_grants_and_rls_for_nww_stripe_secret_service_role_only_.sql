@@ -1,0 +1,1 @@
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.nww_stripe_secret TO service_role; ALTER TABLE public.nww_stripe_secret ENABLE ROW LEVEL SECURITY; CREATE POLICY nww_stripe_secret_service_full ON public.nww_stripe_secret FOR ALL TO service_role

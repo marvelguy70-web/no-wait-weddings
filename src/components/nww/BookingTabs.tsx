@@ -23,7 +23,7 @@ const TAB_SPECS = [
   {
     key: 'payment',
     label: 'Pay for your day',
-    intro: 'Cash App, PayPal and Venmo only.',
+    intro: 'One route now: Stripe. Log the amount you are sending, the studio desk confirms or denies it, and only a confirmed amount can open a Stripe card page.',
     fields: [],
     footnote: '',
   },

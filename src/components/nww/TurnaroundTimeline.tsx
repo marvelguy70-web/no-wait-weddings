@@ -21,7 +21,7 @@ const STAGES = [
     marker: 'Three',
     label: 'Payment lands',
     when: 'Ahead of the day',
-    blurb: 'Cash App, PayPal or Venmo. We log the pledge and confirm receipt the same day it arrives.',
+    blurb: 'Stripe Connect only. We log the pledge, the desk confirms it, then Stripe opens its card page.',
   },
   {
     key: 'coverage',
@@ -53,7 +53,7 @@ const TurnaroundTimeline = () => {
   }, []);
 
   const stages = STAGES.map((stage) =>
-    stage.key === 'pay' ? { ...stage, blurb: `${paymentNote} Cash App, PayPal or Venmo — we log the pledge and confirm receipt the same day it arrives.` } : stage,
+    stage.key === 'pay' ? { ...stage, blurb: `${paymentNote} Stripe Connect only — we log the pledge, the desk confirms it, then Stripe opens its card page.` } : stage,
   );
 
   return (

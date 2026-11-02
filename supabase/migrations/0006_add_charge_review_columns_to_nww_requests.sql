@@ -1,0 +1,1 @@
+ALTER TABLE public.nww_requests ADD COLUMN charge_decision text DEFAULT 'pending' NOT NULL, ADD COLUMN charge_reviewed_at timestamp with time zone, ADD COLUMN charge_note text DEFAULT '' NOT NULL, ADD COLUMN stripe_intent_id text DEFAULT '' NOT NULL, ADD COLUMN charge_state text DEFAULT 'awaiting_review' NOT NULL

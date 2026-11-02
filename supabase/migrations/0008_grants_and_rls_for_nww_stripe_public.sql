@@ -1,0 +1,1 @@
+GRANT SELECT, UPDATE ON TABLE public.nww_stripe_public TO authenticated; GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.nww_stripe_public TO service_role; ALTER TABLE public.nww_stripe_public ENABLE ROW LEVEL SECURITY

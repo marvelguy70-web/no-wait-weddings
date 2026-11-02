@@ -1,0 +1,1 @@
+CREATE TABLE public.nww_stripe_secret (id uuid DEFAULT gen_random_uuid() PRIMARY KEY, stripe_account_id text DEFAULT '' , access_token text DEFAULT '' , refresh_token text DEFAULT '' , scope text DEFAULT '' , stripe_publishable_key text DEFAULT '' , saved_at timestamp with time zone DEFAULT now() )

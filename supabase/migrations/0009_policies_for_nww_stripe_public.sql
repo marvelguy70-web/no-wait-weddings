@@ -1,0 +1,1 @@
+CREATE POLICY nww_stripe_public_staff_read ON public.nww_stripe_public FOR SELECT TO authenticated USING (true); CREATE POLICY nww_stripe_public_staff_update ON public.nww_stripe_public FOR UPDATE TO authenticated USING (true) WITH CHECK (true); CREATE POLICY nww_stripe_public_service_full ON public.nww_stripe_public FOR ALL TO service_role

@@ -4,6 +4,8 @@ import { ResetPassword } from '@/pages/ResetPassword';
 import AdminSettingsForm from '@/components/nww/AdminSettingsForm';
 import AdminTiersForm from '@/components/nww/AdminTiersForm';
 import AdminRequestDesk from '@/components/nww/AdminRequestDesk';
+import ChargeReviewDesk from '@/components/nww/ChargeReviewDesk';
+import StripeConnectPanel from '@/components/nww/StripeConnectPanel';
 import { supabase } from '@/integrations/supabase/client';
 import { onAuthEvent } from '@/lib/authEvents';
 import { refreshSettings, saveSettings } from '@/lib/nwwConfig';
@@ -123,10 +125,13 @@ export const Admin = () => {
       </div>
       <AdminSettingsForm />
       <AdminTiersForm />
+      <StripeConnectPanel />
+      <ChargeReviewDesk />
       <AdminRequestDesk />
       <div className="flex items-center justify-between gap-4 pt-6 border-t border-border">
         <div className="text-sm text-muted-foreground">
-          Payments accepted on the public site: Cash App, PayPal and Venmo by default — Stripe only as an optional link.
+          Card charges run through Stripe Connect. Log in with Stripe above, then confirm or deny each amount below —
+          nothing reaches a card until you do.
         </div>
         {signOutForm()}
       </div>

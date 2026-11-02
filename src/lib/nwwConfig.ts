@@ -8,10 +8,10 @@ export const PROVIDER_META: Record<ProviderKey, { label: string; blurb: string; 
   cashapp: { label: 'Cash App', blurb: 'Pay straight to our Cash App wallet', color: '#FF6D3B' },
   paypal: { label: 'PayPal', blurb: 'Pay through our PayPal handle', color: '#3E7CFF' },
   venmo: { label: 'Venmo', blurb: 'Send it on Venmo', color: '#22CFCB' },
-  stripe: { label: 'Stripe', blurb: 'A Stripe payment link (no card fees, no integration)', color: '#6E5BFF' },
+  stripe: { label: 'Stripe', blurb: 'Stripe card charge — the desk confirms the amount first', color: '#6E5BFF' },
 };
 
-export const PROVIDER_ORDER: ProviderKey[] = ['cashapp', 'paypal', 'venmo', 'stripe'];
+export const PROVIDER_ORDER: ProviderKey[] = ['stripe'];
 
 export const SETTINGS_FIELDS: Record<string, string> = {
   contact_email: 'Inquiry email — every inquiry and request lands here',
@@ -67,6 +67,9 @@ export type RequestRow = {
   tier_key: string;
   requested_amount: number | null;
   payment_method: string;
+  charge_decision: string;
+  charge_state: string;
+  stripe_session_id: string;
   details: string;
   created_at: string;
 };
@@ -82,15 +85,15 @@ export const REQUEST_LABELS: Record<string, string> = {
 const FALLBACK_SETTINGS: Settings = {
   contactEmail: 'bookings@nowaitweddings.com',
   adminEmail: '',
-  primaryProvider: 'cashapp',
-  enabledProviders: ['cashapp', 'paypal', 'venmo'],
+  primaryProvider: 'stripe',
+  enabledProviders: ['stripe'],
   paymentWindowNote: 'We collect payment 1-2 weeks ahead of the wedding day unless we agree on different pay times.',
   links: { cashapp: '', paypal: '', venmo: '', stripe: '' },
 };
 
 const normalizeProvider = (raw: string | null | undefined): ProviderKey => {
   const v = (raw ?? '').toLowerCase().trim();
-  return PROVIDER_ORDER.includes(v as ProviderKey) ? v as ProviderKey : 'cashapp';
+  return PROVIDER_ORDER.includes(v as ProviderKey) ? v as ProviderKey : 'stripe';
 };
 
 export const loadSettings = async (): Promise<Settings> => {
@@ -105,7 +108,7 @@ export const loadSettings = async (): Promise<Settings> => {
     contactEmail: (r.contact_email ?? FALLBACK_SETTINGS.contactEmail) as string,
     adminEmail: (r.admin_email ?? '') as string,
     primaryProvider: normalizeProvider(r.primary_provider),
-    enabledProviders: enabled.length ? enabled : ['cashapp', 'paypal', 'venmo'],
+    enabledProviders: enabled.length ? enabled : ['stripe'],
     paymentWindowNote: (r.payment_window_note ?? FALLBACK_SETTINGS.paymentWindowNote) as string,
     links: {
       cashapp: (r.cashapp_url ?? '') as string,
@@ -174,6 +177,16 @@ export const loadRequests = async (): Promise<RequestRow[]> => {
 
 export const setRequestStatus = async (id: string, status: string) => {
   await supabase.from('nww_requests').update({ status }).eq('id', id);
+};
+
+export const setChargeDecision = async (id: string, decision: 'confirm' | 'deny') => {
+  await supabase.from('nww_requests')
+    .update({
+      charge_decision: decision === 'confirm' ? 'confirmed' : 'declined',
+      charge_state: decision === 'confirm' ? 'approved' : 'declined',
+      charge_reviewed_at: new Date().toISOString(),
+    })
+    .eq('id', id);
 };
 
 export const submitRequest = async (kind: string, fields: Record<string, unknown>) => {

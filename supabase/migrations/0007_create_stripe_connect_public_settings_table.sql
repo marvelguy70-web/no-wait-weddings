@@ -1,0 +1,1 @@
+CREATE TABLE public.nww_stripe_public (id uuid DEFAULT gen_random_uuid() PRIMARY KEY, connected boolean DEFAULT false, account_label text DEFAULT '' , publishable_key text DEFAULT '' , fee_percent numeric DEFAULT 12 , payment_note text DEFAULT 'Card charges go through Stripe only after you confirm the amount.' , updated_at timestamp with time zone DEFAULT now() )

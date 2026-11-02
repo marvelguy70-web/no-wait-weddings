@@ -1,0 +1,1 @@
+ALTER TABLE public.nww_stripe_public ADD COLUMN stripe_product_id text DEFAULT '' NOT NULL
