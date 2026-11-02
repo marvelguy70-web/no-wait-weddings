@@ -121,10 +121,7 @@ serve(async (req) => {
         ? String((await stripeApi('GET', `payment_intents/${intentId}`, accessToken))?.status ?? '')
         : ''
       const chargeState = status === 'succeeded' ? 'charged' : status === 'canceled' ? 'cancelled' : 'checkout_ready';
-      await writeStripeRequest(requestId, {
-        charge_state: chargeState,
-        stripe_intent_id: intentId || String(row?.stripe_intent_id ?? ''),
-      })
+      await writeStripeRequest(requestId, { charge_state: chargeState })
       console.log('[stripe-charge] charge checked', { status })
       return json({ charge_state: chargeState, status })
     }

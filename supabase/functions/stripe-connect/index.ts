@@ -1,5 +1,5 @@
 import { serve } from 'https://deno.land/std@0.190.0/http/server.ts'
-import { corsHeaders, callerClaims, readStripeSecret, writeStripeSecret, readStripeSettings, writeStripeSettings } from '../_shared/nwwStripe.ts'
+import { corsHeaders, callerClaims, readConnectedStripeSecret, writeStripeSecret, readConnectedStripeSettings, writeStripeSettings } from '../_shared/nwwStripe.ts'
 
 // Secrets (Project → Edge Functions → Manage Secrets):
 // STRIPE_CLIENT_ID, STRIPE_CLIENT_SECRET, NWW_STRIPE_REDIRECT_URI
@@ -86,7 +86,6 @@ serve(async (req) => {
         access_token: token.access_token,
         refresh_token: token.refresh_token ?? '',
         scope: token.scope ?? '',
-        stripe_publishable_key: token.stripe_publishable_key ?? '',
         saved_at: new Date().toISOString(),
       })
       await writeStripeSettings(userId, {
@@ -104,7 +103,6 @@ serve(async (req) => {
         access_token: '',
         refresh_token: '',
         scope: '',
-        stripe_publishable_key: '',
       })
       await writeStripeSettings(userId, { connected: false, updated_at: new Date().toISOString() })
       console.log('[stripe-connect] account disconnected')

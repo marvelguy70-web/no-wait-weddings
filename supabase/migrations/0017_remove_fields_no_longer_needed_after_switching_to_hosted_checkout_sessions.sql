@@ -1,0 +1,1 @@
+ALTER TABLE public.nww_stripe_secret DROP COLUMN stripe_publishable_key; ALTER TABLE public.nww_requests DROP COLUMN stripe_intent_id

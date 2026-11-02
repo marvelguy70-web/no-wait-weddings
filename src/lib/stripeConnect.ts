@@ -86,7 +86,7 @@ export const stripeChargeFinalize = (requestId: string) =>
     .then((response) => {
       const data = response.data ?? {};
       if (response.error) return { error: String(response.error) };
-      return { chargeState: data.charge_state ?? '', error: data.error ?? '' };
+      return { chargeState: data.charge_state ?? '', status: data.status ?? '', error: data.error ?? '' };
     });
 
 export const CHARGE_LABELS: Record<string, string> = {

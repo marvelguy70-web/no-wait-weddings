@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { getCachedSettings, getCachedTiers, submitRequest, loadRequests, formatUsd } from '@/lib/nwwConfig';
 import { supabase } from '@/integrations/supabase/client';
-import { stripeChargePrepare, CHARGE_LABELS } from '@/lib/stripeConnect';
+import { stripeChargePrepare, stripeChargeFinalize, CHARGE_LABELS } from '@/lib/stripeConnect';
 
 const FIELD_INPUT = 'rounded-sm border border-input bg-popover px-3 py-2 text-sm';
 const FIELD_SELECT = 'rounded-sm border border-input bg-popover p-2 text-sm';
@@ -109,12 +109,36 @@ const CheckoutPanel = () => {
                   window.open(result.url, '_stripe_card', 'width=620,height=720');
                   useToast({
                     title: 'Card page opened',
-                    description: 'Enter your card on Stripe's page — the amount stays the one you logged.',
+                    description: 'Enter your card on the Stripe page — the amount stays the one you logged.',
                   });
                 })
               }
             >
               Open the card page
+            </button>
+            <button
+              className="rounded-sm border border-input px-3 py-2 text-sm text-muted-foreground"
+              type="button"
+              onClick={(event) =>
+                stripeChargeFinalize(row.id).then((result) => {
+                  if (result.error) {
+                    useToast({ title: 'Charge check failed', description: result.error, isDestructive: true });
+                    return;
+                  }
+                  useToast({
+                    title: result.chargeState === 'charged' ? 'Card charge went through' : 'Card charge not completed',
+                    description: `Stripe reports the charge as ${CHARGE_LABELS[result.chargeState] ?? result.chargeState}.`,
+                  });
+                  loadRequests()
+                    .then((rows) => {
+                      const mine = rows.filter((row2) => String(row2.contact_email ?? '').toLowerCase() === String(row.contact_email ?? '').toLowerCase());
+                      setOwnRequests(mine);
+                      setPayable(mine.filter((row2) => ['approved', 'checkout_ready'].includes(String(row2.charge_state ?? ''))));
+                    });
+                })
+              }
+            >
+              Check the card charge
             </button>
           </div>
         ))}
