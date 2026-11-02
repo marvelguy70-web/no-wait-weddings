@@ -3,6 +3,7 @@ import { useToast } from '@/hooks/use-toast';
 import { getCachedSettings, getCachedTiers, submitRequest, loadRequests, formatUsd } from '@/lib/nwwConfig';
 import { supabase } from '@/integrations/supabase/client';
 import { stripeChargePrepare, stripeChargeFinalize, CHARGE_LABELS } from '@/lib/stripeConnect';
+import { readFields } from '@/lib/formFields';
 
 const FIELD_INPUT = 'rounded-sm border border-input bg-popover px-3 py-2 text-sm';
 const FIELD_SELECT = 'rounded-sm border border-input bg-popover p-2 text-sm';
@@ -147,7 +148,7 @@ const CheckoutPanel = () => {
         className="flex flex-col gap-4"
         onSubmit={(event) => {
           event.preventDefault();
-          const elements = event.target.elements;
+          const elements = readFields(event);
           const couple = elements.couple_name?.value ?? '';
           const email = elements.contact_email?.value ?? '';
           const tier = elements.tier_key?.value ?? '';

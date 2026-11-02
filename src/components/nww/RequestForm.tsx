@@ -1,6 +1,7 @@
 import { useToast } from '@/hooks/use-toast';
 import { useEffect, useState } from 'react';
 import { getCachedSettings, getCachedTiers, submitRequest, PROVIDER_META } from '@/lib/nwwConfig';
+import { readFields } from '@/lib/formFields';
 
 export type FieldSpec = {
   key: string;
@@ -114,7 +115,7 @@ const RequestForm = (props: any) => {
         className="flex flex-col gap-5"
         onSubmit={(event) => {
           event.preventDefault();
-          submitWith(event, specs.map((spec) => event.target.elements[spec.key]));
+          submitWith(event, specs.map((spec) => readFields(event)[spec.key]));
         }}
       >
         <div className="flex flex-col gap-1.5 pb-2">

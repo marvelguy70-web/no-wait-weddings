@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { refreshTiers, saveTier, formatUsd } from '@/lib/nwwConfig';
+import { readFields } from '@/lib/formFields';
 
 const EDITABLE_ROWS = [
   { key: 'label', label: 'Package name', type: 'text' },
@@ -45,7 +46,7 @@ const AdminTiersForm = () => {
             className="flex flex-col gap-3"
             onSubmit={(event) => {
               event.preventDefault();
-              const elements = event.target.elements;
+              const elements = readFields(event);
               const patch: Record<string, unknown> = {};
               EDITABLE_ROWS.forEach((row) => {
                 const node = elements[`${tier.tierKey}_${row.key}`];

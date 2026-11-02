@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { stripeConnectStatus, stripeConnectBegin, stripeConnectDisconnect, stripeSaveFeePercent } from '@/lib/stripeConnect';
+import { readFields } from '@/lib/formFields';
 
 const FEE_OPTIONS = ['0', '5', '8', '10', '12', '15', '20'];
 
@@ -66,7 +67,7 @@ const StripeConnectPanel = () => {
         className="flex items-center gap-4"
         onSubmit={(event) => {
           event.preventDefault();
-          const feePercent = Number(event.target.elements.fee_percent?.value ?? '');
+          const feePercent = Number(readFields(event).fee_percent?.value ?? '');
           stripeSaveFeePercent(feePercent).then((result) => {
             if (result.error) {
               useToast({ title: 'Not saved', description: result.error, isDestructive: true });

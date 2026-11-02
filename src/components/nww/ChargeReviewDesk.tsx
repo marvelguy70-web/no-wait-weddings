@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { loadRequests, setChargeDecision, formatUsd } from '@/lib/nwwConfig';
 import { stripeConnectStatus, CHARGE_LABELS } from '@/lib/stripeConnect';
+import { readFields } from '@/lib/formFields';
 
 const DECISION_OPTIONS = ['confirm', 'deny'];
 
@@ -94,7 +95,7 @@ const ChargeReviewDesk = () => {
           className="flex items-center gap-4"
           onSubmit={(event) => {
             event.preventDefault();
-            const elements = event.target.elements;
+            const elements = readFields(event);
             const requestId = elements.request_id?.value ?? '';
             const decision = elements.decision?.value ?? '';
             if (!requestId || !decision) {

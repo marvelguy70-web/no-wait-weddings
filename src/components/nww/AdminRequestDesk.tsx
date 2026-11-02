@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { loadRequests, setRequestStatus, REQUEST_LABELS, PROVIDER_META, formatUsd } from '@/lib/nwwConfig';
+import { readFields } from '@/lib/formFields';
 
 const STATUS_OPTIONS = ['new', 'reviewing', 'quoted', 'confirmed', 'declined'];
 
@@ -76,7 +77,7 @@ const AdminRequestDesk = () => {
           className="flex items-center gap-4"
           onSubmit={(event) => {
             event.preventDefault();
-            const elements = event.target.elements;
+            const elements = readFields(event);
             const requestId = elements.request_id?.value ?? '';
             const status = elements.status?.value ?? '';
             if (!requestId || !status) {

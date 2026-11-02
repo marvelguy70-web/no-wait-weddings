@@ -75,7 +75,7 @@ const FaqAccordion = () => {
         </div>
       </div>
       <div className="md:w-2/3 rounded-md border border-border bg-card p-4">
-        <Accordion className="flex flex-col w-full">
+        <Accordion type="multiple" className="flex flex-col w-full">
           {entries.map((entry) => (
             <AccordionItem key={entry.key} value={entry.key}>
               <AccordionTrigger className="flex flex-1 items-center justify-between py-4 px-4 rounded-sm text-sm font-medium text-foreground transition-all hover:bg-muted hover:text-primary hover:no-underline [&[data-state=open]>svg]:rotate-180">

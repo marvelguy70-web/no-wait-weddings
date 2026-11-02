@@ -1,6 +1,7 @@
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { absoluteCallbackPath, describeAuthError } from '@/lib/authEvents';
+import { readFields } from '@/lib/formFields';
 
 const FIELD_INPUT = 'rounded-sm border border-input bg-popover w-full px-3 py-2 text-sm';
 
@@ -25,7 +26,7 @@ export const Login = () => {
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault();
-          const elements = event.target.elements;
+          const elements = readFields(event);
           const email = elements.email?.value ?? '';
           const password = elements.password?.value ?? '';
           if (!email || !password) {
@@ -68,7 +69,7 @@ export const Login = () => {
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault();
-          const elements = event.target.elements;
+          const elements = readFields(event);
           const email = elements.email?.value ?? '';
           const password = elements.password?.value ?? '';
           if (!email || !password) {
@@ -122,7 +123,7 @@ export const Login = () => {
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault();
-          const email = event.target.elements.email?.value ?? '';
+          const email = readFields(event).email?.value ?? '';
           if (!email) {
             useToast({
               title: 'Recovery link needs the email',

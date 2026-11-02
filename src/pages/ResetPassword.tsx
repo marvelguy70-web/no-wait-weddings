@@ -1,5 +1,6 @@
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { readFields } from '@/lib/formFields';
 import { describeAuthError } from '@/lib/authEvents';
 
 const FIELD_INPUT = 'rounded-sm border border-input bg-popover w-full px-3 py-2 text-sm';
@@ -7,7 +8,7 @@ const FIELD_INPUT = 'rounded-sm border border-input bg-popover w-full px-3 py-2 
 export const ResetPassword = () => {
   const applyNewPassword = (email: string, currentPassword: string, nextPassword: string) => {
     supabase.auth.getUser().then((current) => {
-      if (!current?.user) {
+      if (!current?.data?.user) {
         return supabase.auth.signInWithPassword({ email, password: currentPassword });
       }
       return { data: current.data, error: current.error };
@@ -57,7 +58,7 @@ export const ResetPassword = () => {
         className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault();
-          const elements = event.target.elements;
+          const elements = readFields(event);
           const email = elements.email?.value ?? '';
           const currentPassword = elements.current_password?.value ?? '';
           const nextPassword = elements.new_password?.value ?? '';

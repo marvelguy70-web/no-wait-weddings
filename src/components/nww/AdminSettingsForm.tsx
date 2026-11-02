@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { refreshSettings, saveSettings } from '@/lib/nwwConfig';
+import { readFields } from '@/lib/formFields';
 
 const FIELD_ROWS = [
   { key: 'contact_email', label: 'Inquiry email — where every inquiry and reply lands', type: 'text' },
@@ -42,7 +43,7 @@ const AdminSettingsForm = () => {
         className="flex flex-col gap-4"
         onSubmit={(event) => {
           event.preventDefault();
-          const elements = event.target.elements;
+          const elements = readFields(event);
           const patch: Record<string, string> = {};
           FIELD_ROWS.forEach((row) => {
             const value = String(elements[row.key]?.value ?? '').trim();
